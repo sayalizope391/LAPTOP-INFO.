@@ -1,0 +1,17 @@
+{
+  "system_info": {
+    "platform_node": "DESKTOP-KQ8TBHQ",
+    "platform_machine": "AMD64",
+    "system": "Windows",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "manufacturer": "HP",
+    "model": "HP ProBook 440 G8 Notebook PC",
+    "system_family": "103C_5336AN HP ProBook"
+  },
+  "hardware_info": {
+    "deviceMemory": null,
+    "hardwareConcurrency": 8,
+    "platform": "Win32",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/142.0.0.0 Safari/537.36"
+  }
+}

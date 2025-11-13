@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechSpecs Dashboard Pro</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="bg-gradient"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+
+    <header>
+      <div class="container">
+        <nav class="glass">
+          <div class="logo">
+            <div class="logo-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="white"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  fill="none"
+                />
+              </svg>
+            </div>
+            <span>TechSpecs Pro</span>
+          </div>
+          <div class="pipeline-controls">
+            <button id="startPipeline" class="control-btn primary">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              Start Detection
+            </button>
+            <div id="pipelineStatus" class="status-indicator">
+              <div class="status-dot"></div>
+              <span>Ready</span>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <section class="dashboard-header glass">
+        <div class="stats-badge" id="liveStatusBadge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+            />
+          </svg>
+          <span id="liveStatus">Ready for Detection</span>
+        </div>
+        <h1>Premium Laptop Dashboard</h1>
+        <p>
+          Real-time hardware specifications with intelligent voice assistant
+          integration
+        </p>
+      </section>
+
+      <div id="specs-container" class="specs-grid">
+        <div class="spec-card glass placeholder">
+          <h3><span class="spec-icon">💻</span>No Data Available</h3>
+          <p>Start the detection pipeline to see your laptop specifications</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Voice Assistant Popup -->
+    <div class="ai-assistant">
+      <button class="ai-toggle" id="aiToggle">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path
+            d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"
+          />
+          <path
+            d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"
+          />
+        </svg>
+      </button>
+
+      <div class="ai-panel glass" id="aiPanel">
+        <div class="ai-header">
+          <div class="ai-avatar">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+              />
+            </svg>
+          </div>
+          <div class="ai-info">
+            <h3>TechSpecs AI</h3>
+            <div class="ai-status">
+              <div class="ai-status-dot"></div>
+              <span>Online</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-body">
+          <div class="ai-message" id="aiWelcomeMessage">
+            Hi! I'm your TechSpecs AI assistant. Start the detection pipeline to
+            get your laptop specifications, then I can help answer your
+            questions.
+          </div>
+
+          <div class="ai-controls">
+            <button class="ai-btn" id="startAssistantBtn">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"
+                />
+                <path
+                  d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"
+                />
+              </svg>
+              Start Assistant
+            </button>
+            <button class="ai-btn" id="refreshDataBtn">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"
+                />
+              </svg>
+              Refresh
+            </button>
+          </div>
+
+          <div class="ai-microphone" id="aiMicrophone">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"
+              />
+              <path
+                d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"
+              />
+            </svg>
+          </div>
+
+          <div class="ai-captions" id="aiCaptions">
+            Start the detection pipeline first, then click the microphone to ask
+            questions
+          </div>
+
+          <div class="conversation-history" id="conversationHistory">
+            <!-- Conversation messages will appear here -->
+          </div>
+        </div>
+
+        <div class="ai-footer">
+          Voice commands: "specs", "price", "battery", "weight", "display",
+          "ram", "storage"
+        </div>
+      </div>
+    </div>
+
+    <footer class="glass">
+      <div class="container">
+        <div class="footer-links">
+          <a href="#">About</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Support</a>
+          <a href="#">Documentation</a>
+        </div>
+        <div class="copyright">
+          © 2024 TechSpecs Pro. Powered by next-generation AI technologies.
+        </div>
+      </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
